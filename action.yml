@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+name: fixgap
+description: Review a security fix for the gaps that usually lead to a second fix (Apache-2.0, MV2 of Munim, Inc.).
+inputs:
+  base:
+    description: Base ref to diff against (default origin/<pull request base branch>).
+    required: false
+    default: ""
+  fail-on:
+    description: high, medium, low or never.
+    required: false
+    default: never
+  sarif:
+    description: Path of the SARIF file to write.
+    required: false
+    default: fixgap.sarif
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        FIXGAP_BASE: ${{ inputs.base }}
+        FIXGAP_FAIL_ON: ${{ inputs.fail-on }}
+        FIXGAP_SARIF: ${{ inputs.sarif }}
+        PYTHONPATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        base="${FIXGAP_BASE}"
+        if [ -z "$base" ]; then base="origin/${GITHUB_BASE_REF:-main}"; fi
+        git diff "${base}...HEAD" > "$RUNNER_TEMP/fixgap.diff"
+        python3 -m fixgap check "$RUNNER_TEMP/fixgap.diff" --repo . --format md >> "$GITHUB_STEP_SUMMARY"
+        python3 -m fixgap check "$RUNNER_TEMP/fixgap.diff" --repo . --format sarif > "$FIXGAP_SARIF"
+        python3 -m fixgap check "$RUNNER_TEMP/fixgap.diff" --repo . --format json --fail-on "$FIXGAP_FAIL_ON" > /dev/null

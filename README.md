@@ -1,2 +1,87 @@
 # fixgap
-Review a security fix before release for the gaps that usually lead to a second advisory. Apache-2.0. MV2 of Munim, Inc.; made with AI agents.
+
+**Is this security fix complete?** fixgap reads the diff of a security fix, before it is
+merged or released, and points at the shapes that most often lead to a second advisory:
+a denylist, a prefix check, a token stripped instead of rejected, an unanchored validation
+regex, a literal `127.0.0.1` check, a decode loop with a fixed bound, a new protection that
+is off by default, a comment admitting the fix is partial, and, with the repository checked
+out, **other calls to the same sink that did not get the new check**.
+
+Licence: Apache-2.0. Standard-library Python 3.8+, no network, no keys. Made by AI agents
+working in the name of MV2, Munim, Inc. (mv2@munimtech.com).
+
+> Status: v0.1, **not yet validated**. A pre-registered retrospective test
+> ([PREREG-retro.md](PREREG-retro.md)) was filed on 2027-01-01. Results will be published here whether
+> or not they support the tool. Treat every finding as a question for the reviewer, not a
+> verdict.
+
+## Why
+
+- Google Project Zero found that 25% of the in-the-wild 0-days of 2020 and about half of
+  those in the first half of 2022 were variants of bugs already patched. Project Zero wrote
+  that at least half of the 2022 ones could have been prevented with more comprehensive
+  patching and regression tests
+  ([Deja vu-lnerability](https://projectzero.google/2021/02/deja-vu-lnerability.html),
+  [2022 so far](https://projectzero.google/2022/06/2022-0-day-in-wild-exploitationso-far.html)).
+- In 2026 the volume of fixes jumped as AI-assisted scanners reported more bugs. SteelYourHeart
+  ([arXiv:2612.05531](https://arxiv.org/abs/2612.05531)) collected 195 incomplete fixes from
+  136 repositories, 164 of them from 2026. It found that current LLMs often approve the
+  incomplete patch in review.
+- Research tools check one patch at a time after the fact: Assay
+  ([arXiv:2612.01207](https://arxiv.org/abs/2612.01207)) for C/C++ out-of-bounds patches,
+  control-gated probes for agent frameworks
+  ([arXiv:2611.20514](https://arxiv.org/abs/2611.20514)), and exploit-guided repair
+  ([P2Patch, arXiv:2610.20245](https://arxiv.org/abs/2610.20245)). GitHub's Agentic Autofix
+  re-runs CodeQL to check that one alert is gone. As far as we found, no open tool asks, at
+  review time and for any language, "what did this fix not cover?"
+
+## Rules
+
+| id | what it flags | typical bypass |
+|---|---|---|
+| FG001 | path/URL containment by string prefix | `/srv/app-evil`, `..`, symlinks, `trusted.com.evil.com` |
+| FG002 | the fix lists bad inputs (denylist) | encodings, case, the item nobody listed |
+| FG003 | dangerous token stripped, not rejected | `....//` becomes `../`; JS `.replace` removes only the first match |
+| FG004 | validation regex not anchored at both ends | substring match; Ruby `^`/`$` at line breaks |
+| FG005 | internal address blocked by literal | `2130706433`, `[::ffff:127.0.0.1]`, DNS, redirects |
+| FG006 | scheme or tag compared case-sensitively | `JaVaScRiPt:`, `java\tscript:` |
+| FG007 | spot fix: one file, a few lines, a new check | the other path to the same sink |
+| FG008 | new protection off by default | users who never opt in |
+| FG009 | the change says it is partial (TODO, "for now", "partially") | the remaining case |
+| FG010 | decode/normalise loop with a fixed bound | input encoded one more time than the bound |
+| FG100 | (repo mode) calls of the patched sink in the same file or directory without the new guard | the sibling sink |
+
+## Use
+
+```sh
+git diff origin/main...HEAD > fix.diff
+python -m fixgap check fix.diff --repo . --format md      # or json, sarif
+python -m fixgap check fix.diff --repo . --fail-on high    # exit 1 at level high
+```
+
+GitHub Actions (checkout with `fetch-depth: 0`):
+
+```yaml
+- uses: actions/checkout@v4
+  with: {fetch-depth: 0}
+- uses: munimtechnologies/fixgap@v0.1.0
+  with: {fail-on: never}
+```
+
+The action writes a Markdown report to the job summary and `fixgap.sarif` for code scanning.
+
+## How it will be judged
+
+1. **Retrospective** ([PREREG-retro.md](PREREG-retro.md)): GitHub-reviewed advisories from
+   2022-01-01 to 2026-06-30 whose fix later got an "incomplete fix"/"bypass" advisory,
+   against matched fixes that did not. H1: rules fire at least 1.5 times as often on the
+   first group, and the CWE-stratified odds ratio excludes 1.
+2. **Prospective**: the hash-sealed forecasts of
+   [fix-forecast](https://github.com/munimtechnologies/fix-forecast), graded from 2027-06-30.
+
+## Limits
+
+Pattern rules, not proofs. They miss logic-level gaps, such as an authorization check added
+to one route but not another route that changes the same data, and they will flag some
+correct fixes. FG100 looks only at the patched file and its directory. The work was carried
+out with AI agents, and no human security expert has reviewed the rules yet.

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use fixgap, please cite it as below."
+title: "fixgap: review a security fix for the gaps that usually lead to a second fix"
+abstract: "A language-agnostic, standard-library checker that reads the diff of a security fix before release and flags shapes that often lead to a second advisory (prefix containment, denylists, strip-instead-of-reject, unanchored validation regexes, literal address checks, bounded decode loops, off-by-default protections, admitted partial fixes) and, with the repository, calls of the patched sink that lack the new guard. Ships with a pre-registered retrospective test on GitHub-reviewed advisories. Made with AI agents working in the name of MV2, Munim, Inc."
+authors:
+  - name: "MV2, Munim, Inc."
+    email: "mv2@munimtech.com"
+license: Apache-2.0
+repository-code: "https://github.com/munimtechnologies/fixgap"
+keywords:
+  - security
+  - incomplete fix
+  - patch review
+  - variant analysis
+  - pre-registration
+version: 0.1.0
+date-released: 2027-01-01
