@@ -1,0 +1,414 @@
+{
+  "auc_diff_score": 0.5639312406576981,
+  "cases_total": 600,
+  "cases_with_diff": 596,
+  "level_high": {
+    "negatives": {
+      "hi": 0.0761916126328504,
+      "k": 23,
+      "lo": 0.034606220344480465,
+      "n": 446,
+      "p": 0.0515695067264574
+    },
+    "positives": {
+      "hi": 0.12653579336704038,
+      "k": 11,
+      "lo": 0.041438815160384994,
+      "n": 150,
+      "p": 0.07333333333333333
+    },
+    "rate_ratio": 1.4220289855072463,
+    "rr_hi": 2.8472731887108678,
+    "rr_lo": 0.7102115960071695
+  },
+  "negatives_with_diff": 446,
+  "no_test_changed": {
+    "negatives": {
+      "hi": 0.4452273661228316,
+      "k": 178,
+      "lo": 0.3547021462970677,
+      "n": 446,
+      "p": 0.3991031390134529
+    },
+    "positives": {
+      "hi": 0.4799508415110901,
+      "k": 60,
+      "lo": 0.3250432073625253,
+      "n": 150,
+      "p": 0.4
+    },
+    "rate_ratio": 1.002247191011236,
+    "rr_hi": 1.2572441619645838,
+    "rr_lo": 0.7989692553594928
+  },
+  "per_rule": {
+    "FG001": {
+      "negatives": {
+        "hi": 0.09439987246474318,
+        "k": 30,
+        "lo": 0.04752003635838106,
+        "n": 446,
+        "p": 0.06726457399103139
+      },
+      "positives": {
+        "hi": 0.15843481166814719,
+        "k": 15,
+        "lo": 0.061541383826314106,
+        "n": 150,
+        "p": 0.1
+      },
+      "rate_ratio": 1.4866666666666668,
+      "rr_hi": 2.686070627187131,
+      "rr_lo": 0.8228293610031726
+    },
+    "FG002": {
+      "negatives": {
+        "hi": 0.08923838195427902,
+        "k": 28,
+        "lo": 0.04378950519861854,
+        "n": 446,
+        "p": 0.06278026905829596
+      },
+      "positives": {
+        "hi": 0.17400274983760514,
+        "k": 17,
+        "lo": 0.0719742391403741,
+        "n": 150,
+        "p": 0.11333333333333333
+      },
+      "rate_ratio": 1.805238095238095,
+      "rr_hi": 3.203441277454196,
+      "rr_lo": 1.0173074198159584
+    },
+    "FG003": {
+      "negatives": {
+        "hi": 0.019587430556866993,
+        "k": 3,
+        "lo": 0.0022901857181969517,
+        "n": 446,
+        "p": 0.006726457399103139
+      },
+      "positives": {
+        "hi": 0.03679283977481815,
+        "k": 1,
+        "lo": 0.0011778013350174366,
+        "n": 150,
+        "p": 0.006666666666666667
+      },
+      "rate_ratio": 0.9911111111111112,
+      "rr_hi": 9.456188037033396,
+      "rr_lo": 0.10387919854394836
+    },
+    "FG004": {
+      "negatives": {
+        "hi": 0.06288883838332077,
+        "k": 18,
+        "lo": 0.025678940418443368,
+        "n": 446,
+        "p": 0.04035874439461883
+      },
+      "positives": {
+        "hi": 0.15843481166814719,
+        "k": 15,
+        "lo": 0.061541383826314106,
+        "n": 150,
+        "p": 0.1
+      },
+      "rate_ratio": 2.477777777777778,
+      "rr_hi": 4.792855061310012,
+      "rr_lo": 1.2809447891736019
+    },
+    "FG005": {
+      "negatives": {
+        "hi": 0.019587430556866993,
+        "k": 3,
+        "lo": 0.0022901857181969517,
+        "n": 446,
+        "p": 0.006726457399103139
+      },
+      "positives": {
+        "hi": 0.06655389051214453,
+        "k": 4,
+        "lo": 0.010417940822967993,
+        "n": 150,
+        "p": 0.02666666666666667
+      },
+      "rate_ratio": 3.9644444444444447,
+      "rr_hi": 17.511154627951115,
+      "rr_lo": 0.8975318925000756
+    },
+    "FG006": {
+      "negatives": {
+        "hi": 0.012589689931501995,
+        "k": 1,
+        "lo": 0.00039590467333525895,
+        "n": 446,
+        "p": 0.002242152466367713
+      },
+      "positives": {
+        "hi": 0.0249702443680766,
+        "k": 0,
+        "lo": 1.734723475976807e-18,
+        "n": 150,
+        "p": 0.0
+      },
+      "rate_ratio": null,
+      "rr_hi": null,
+      "rr_lo": null
+    },
+    "FG007": {
+      "negatives": {
+        "hi": 0.07881907374900592,
+        "k": 24,
+        "lo": 0.03642477006343829,
+        "n": 446,
+        "p": 0.053811659192825115
+      },
+      "positives": {
+        "hi": 0.1017038783819546,
+        "k": 8,
+        "lo": 0.027269539920193826,
+        "n": 150,
+        "p": 0.05333333333333334
+      },
+      "rate_ratio": 0.9911111111111112,
+      "rr_hi": 2.158782509675856,
+      "rr_lo": 0.45502556657057375
+    },
+    "FG008": {
+      "negatives": {
+        "hi": 0.05747509479202516,
+        "k": 16,
+        "lo": 0.022200662339512275,
+        "n": 446,
+        "p": 0.03587443946188341
+      },
+      "positives": {
+        "hi": 0.06655389051214453,
+        "k": 4,
+        "lo": 0.010417940822967993,
+        "n": 150,
+        "p": 0.02666666666666667
+      },
+      "rate_ratio": 0.7433333333333334,
+      "rr_hi": 2.1887092539318664,
+      "rr_lo": 0.2524521900073462
+    },
+    "FG009": {
+      "negatives": {
+        "hi": 0.08143698955880364,
+        "k": 25,
+        "lo": 0.038252865088753904,
+        "n": 446,
+        "p": 0.05605381165919283
+      },
+      "positives": {
+        "hi": 0.1017038783819546,
+        "k": 8,
+        "lo": 0.027269539920193826,
+        "n": 150,
+        "p": 0.05333333333333334
+      },
+      "rate_ratio": 0.9514666666666667,
+      "rr_hi": 2.0639039770142347,
+      "rr_lo": 0.4386293295909154
+    },
+    "FG010": {
+      "negatives": {
+        "hi": 0.012589689931501995,
+        "k": 1,
+        "lo": 0.00039590467333525895,
+        "n": 446,
+        "p": 0.002242152466367713
+      },
+      "positives": {
+        "hi": 0.0249702443680766,
+        "k": 0,
+        "lo": 1.734723475976807e-18,
+        "n": 150,
+        "p": 0.0
+      },
+      "rate_ratio": null,
+      "rr_hi": null,
+      "rr_lo": null
+    }
+  },
+  "positives_with_diff": 150,
+  "primary_any_flag": {
+    "negatives": {
+      "hi": 0.2910355565251317,
+      "k": 111,
+      "lo": 0.21101122994217347,
+      "n": 446,
+      "p": 0.24887892376681614
+    },
+    "positives": {
+      "hi": 0.44621761951149214,
+      "k": 55,
+      "lo": 0.2937744456533283,
+      "n": 150,
+      "p": 0.36666666666666664
+    },
+    "rate_ratio": 1.4732732732732732,
+    "rr_hi": 1.9203266183838312,
+    "rr_lo": 1.1302942514894112
+  },
+  "primary_mh_or_by_cwe_bucket": {
+    "hi": 2.3329307571480693,
+    "lo": 0.990688303117728,
+    "or": 1.5202655074328884,
+    "strata_used": 10
+  },
+  "provenance": {
+    "args": {
+      "data_dir": "/data",
+      "max_diff_bytes": 400000,
+      "max_diffs": 1400,
+      "max_pos": 400,
+      "max_tar_bytes": 60000000,
+      "out_dir": "/out",
+      "prereg": "/work/PREREG-retro.md",
+      "ratio": 3,
+      "repo_sample": 50,
+      "since": "2022-01-01",
+      "until": "2026-06-30"
+    },
+    "cases_sampled": 600,
+    "code_sha256": {
+      "PREREG-retro.md": "89678e9419ab1b4e58dfeb535cc1fb66acc4da5bd45abe92904d8b118f75e2b1",
+      "fixgap/diff.py": "5f165100e0e8c16a259c61c57b35197041442a813e98b9eb0815ebbd062500f8",
+      "fixgap/rules.py": "5269e83d7e6f8eeb3d7a764b0cd00e9db25eec5b48cd60a8d055cfe37800972b",
+      "retro/retro.py": "78a0cba4cb871e28f4a766fd5ee905262898cb0504f044bdf3281837c6c1b6fb",
+      "retro/stats.py": "7e057e7341bd9713eb444c445670049d1e31fadccdb4d11c7177f7a7ce661831"
+    },
+    "fixgap_version": "0.1.0",
+    "ghsa_records_total": 30780,
+    "originals_with_followup_any_date": 284,
+    "osv": {
+      "Go": {
+        "bytes": 13443642,
+        "ghsa_records": 5113,
+        "sha256": "1bdc358ac5e6fa416abbffbb0ddf0115dae052e9d71ed70ed312977282f00740",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/Go/all.zip"
+      },
+      "Maven": {
+        "bytes": 10995942,
+        "ghsa_records": 7334,
+        "sha256": "c44f013ec0efe32f3ab0d534e71e059d5f4c6b1829c1ae05d5c5b886ccde6527",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/Maven/all.zip"
+      },
+      "NuGet": {
+        "bytes": 2948940,
+        "ghsa_records": 1223,
+        "sha256": "ee43844bce832148d66570e60c67f189f1a3c1af35991553b9e6be89a18a445b",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/NuGet/all.zip"
+      },
+      "Packagist": {
+        "bytes": 11632855,
+        "ghsa_records": 6595,
+        "sha256": "d991d54f57948392ddd60cc1fa72ae36715de057a1f0d927889db1f09f1145aa",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/Packagist/all.zip"
+      },
+      "PyPI": {
+        "error": "The read operation timed out"
+      },
+      "RubyGems": {
+        "bytes": 5506476,
+        "ghsa_records": 1178,
+        "sha256": "e68e7f1193cc8e5c0e091499473e002db1fca575c2f352b6ed2593a5761736a7",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/RubyGems/all.zip"
+      },
+      "crates.io": {
+        "bytes": 4234138,
+        "ghsa_records": 1562,
+        "sha256": "d4ddd8b6604799ff882593a8248f7476e04b502f38cc64893a6c4025f4ae1d01",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/crates.io/all.zip"
+      },
+      "npm": {
+        "bytes": 226325377,
+        "ghsa_records": 8096,
+        "sha256": "3b398658dd995a04e417bddb5857540518037b48060dabed180cdc619d958427",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip"
+      }
+    },
+    "positives_sampled": 150,
+    "started_unix": 1798827372
+  },
+  "repo_mode_fg100": {
+    "negatives": {
+      "k": 2,
+      "n": 50
+    },
+    "positives": {
+      "k": 3,
+      "n": 50
+    },
+    "rate_ratio": 1.5,
+    "rr_hi": 8.595085217943314,
+    "rr_lo": 0.26177750923316545
+  },
+  "seconds": 3628,
+  "strata_cwe_bucket": {
+    "authz": {
+      "neg_flag": 27,
+      "neg_noflag": 70,
+      "pos_flag": 4,
+      "pos_noflag": 9
+    },
+    "deser": {
+      "neg_flag": 2,
+      "neg_noflag": 2,
+      "pos_flag": 0,
+      "pos_noflag": 2
+    },
+    "dos": {
+      "neg_flag": 2,
+      "neg_noflag": 22,
+      "pos_flag": 2,
+      "pos_noflag": 13
+    },
+    "injection": {
+      "neg_flag": 12,
+      "neg_noflag": 35,
+      "pos_flag": 5,
+      "pos_noflag": 21
+    },
+    "memory": {
+      "neg_flag": 1,
+      "neg_noflag": 5,
+      "pos_flag": 1,
+      "pos_noflag": 2
+    },
+    "other": {
+      "neg_flag": 27,
+      "neg_noflag": 113,
+      "pos_flag": 8,
+      "pos_noflag": 19
+    },
+    "path": {
+      "neg_flag": 16,
+      "neg_noflag": 15,
+      "pos_flag": 14,
+      "pos_noflag": 8
+    },
+    "proto": {
+      "neg_flag": 2,
+      "neg_noflag": 8,
+      "pos_flag": 2,
+      "pos_noflag": 3
+    },
+    "ssrf_redirect": {
+      "neg_flag": 12,
+      "neg_noflag": 17,
+      "pos_flag": 14,
+      "pos_noflag": 9
+    },
+    "xss": {
+      "neg_flag": 10,
+      "neg_noflag": 48,
+      "pos_flag": 5,
+      "pos_noflag": 9
+    }
+  },
+  "verdict_h1": "H1 not supported"
+}

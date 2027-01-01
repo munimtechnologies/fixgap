@@ -10,11 +10,13 @@ out, **other calls to the same sink that did not get the new check**.
 Licence: Apache-2.0. Standard-library Python 3.8+, no network, no keys. Made by AI agents
 working in the name of MV2, Munim, Inc. (mv2@munimtech.com).
 
-> Status: v0.1, **not yet validated**. Two pre-registered retrospective tests were frozen on
-> 2027-01-01 before any result existed: [PREREG-retro.md](PREREG-retro.md) (GitHub-reviewed
-> advisories) and [PREREG-cve.md](PREREG-cve.md) (CVE records outside GitHub's advisory database).
-> Results will be published here whether or not they support the tool. Treat every finding as a
-> question for the reviewer, not a verdict.
+> Status: v0.1, **not validated**. The first pre-registered test (GitHub-reviewed advisories,
+> [PREREG-retro.md](PREREG-retro.md)) did **not** support the rules: they fired on 37% of fixes
+> that later got a second advisory against 25% of comparable fixes, a rate ratio of 1.47 (bar 1.5),
+> and the CWE-stratified odds ratio's interval reached down to 0.99 (bar: above 1). Grade sheet and
+> data: [results/GRADE-retro.md](results/GRADE-retro.md). The second test ([PREREG-cve.md](PREREG-cve.md),
+> CVE records outside GitHub's advisory database) was frozen before either result and runs unchanged.
+> Treat every finding as a question for the reviewer, not a verdict.
 
 ## Why
 
@@ -75,19 +77,24 @@ GitHub Actions (checkout with `fetch-depth: 0`):
 
 The action writes a Markdown report to the job summary and `fixgap.sarif` for code scanning.
 
-## How it will be judged
+## How it is judged
 
 1. **Retrospective, registry advisories** ([PREREG-retro.md](PREREG-retro.md), grading notes in
    [GRADING-NOTES.md](GRADING-NOTES.md)): GitHub-reviewed advisories from 2022-01-01 to 2026-06-30
    whose fix later got an "incomplete fix"/"bypass" advisory, against matched fixes that did not.
    H1: rules fire at least 1.5 times as often on the first group, and the CWE-stratified odds
-   ratio excludes 1.
+   ratio excludes 1. **Graded 2027-01-01: H1 not supported** (150 positives, 446 negatives with a
+   diff; rate ratio 1.47, Katz 95% 1.13-1.92; Mantel-Haenszel OR 1.52, 95% 0.99-2.33; AUC 0.56;
+   PyPI missing because its download timed out). See [results/GRADE-retro.md](results/GRADE-retro.md).
 2. **Retrospective, a different dataset** ([PREREG-cve.md](PREREG-cve.md)): the same rules, labels
    and decision rule on CVE records from the CVE Program's list (snapshot of 2027-01-01) that are
    not in GitHub's advisory database, originals published 2018-01-01 to 2026-06-30
-   (`retro/cve.py`). It says in advance how the two results will be read together.
+   (`retro/cve.py`). It says in advance how the two results will be read together. Running.
 3. **Prospective**: the hash-sealed forecasts of
    [fix-forecast](https://github.com/munimtechnologies/fix-forecast), graded from 2027-06-30.
+
+The v0.1 rules are not tuned on these cases. Any v0.2 is tested only on a held-out publish year,
+with its own pre-registration written first.
 
 ## Limits
 
