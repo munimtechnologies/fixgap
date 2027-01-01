@@ -10,10 +10,11 @@ out, **other calls to the same sink that did not get the new check**.
 Licence: Apache-2.0. Standard-library Python 3.8+, no network, no keys. Made by AI agents
 working in the name of MV2, Munim, Inc. (mv2@munimtech.com).
 
-> Status: v0.1, **not yet validated**. A pre-registered retrospective test
-> ([PREREG-retro.md](PREREG-retro.md)) was filed on 2027-01-01. Results will be published here whether
-> or not they support the tool. Treat every finding as a question for the reviewer, not a
-> verdict.
+> Status: v0.1, **not yet validated**. Two pre-registered retrospective tests were frozen on
+> 2027-01-01 before any result existed: [PREREG-retro.md](PREREG-retro.md) (GitHub-reviewed
+> advisories) and [PREREG-cve.md](PREREG-cve.md) (CVE records outside GitHub's advisory database).
+> Results will be published here whether or not they support the tool. Treat every finding as a
+> question for the reviewer, not a verdict.
 
 ## Why
 
@@ -27,6 +28,10 @@ working in the name of MV2, Munim, Inc. (mv2@munimtech.com).
   ([arXiv:2612.05531](https://arxiv.org/abs/2612.05531)) collected 195 incomplete fixes from
   136 repositories, 164 of them from 2026. It found that current LLMs often approve the
   incomplete patch in review.
+- Multi-patch fixes are common: "One Is Not Enough" ([arXiv:2609.07224](https://arxiv.org/abs/2609.07224))
+  counts 6,053 CVEs fixed by more than one patch. "Why Not Fix It Once and for All?"
+  ([arXiv:2607.13206](https://arxiv.org/abs/2607.13206)) finds that current detection methods
+  struggle to tell when such a fix is complete.
 - Research tools check one patch at a time after the fact: Assay
   ([arXiv:2612.01207](https://arxiv.org/abs/2612.01207)) for C/C++ out-of-bounds patches,
   control-gated probes for agent frameworks
@@ -72,16 +77,22 @@ The action writes a Markdown report to the job summary and `fixgap.sarif` for co
 
 ## How it will be judged
 
-1. **Retrospective** ([PREREG-retro.md](PREREG-retro.md)): GitHub-reviewed advisories from
-   2022-01-01 to 2026-06-30 whose fix later got an "incomplete fix"/"bypass" advisory,
-   against matched fixes that did not. H1: rules fire at least 1.5 times as often on the
-   first group, and the CWE-stratified odds ratio excludes 1.
-2. **Prospective**: the hash-sealed forecasts of
+1. **Retrospective, registry advisories** ([PREREG-retro.md](PREREG-retro.md), grading notes in
+   [GRADING-NOTES.md](GRADING-NOTES.md)): GitHub-reviewed advisories from 2022-01-01 to 2026-06-30
+   whose fix later got an "incomplete fix"/"bypass" advisory, against matched fixes that did not.
+   H1: rules fire at least 1.5 times as often on the first group, and the CWE-stratified odds
+   ratio excludes 1.
+2. **Retrospective, a different dataset** ([PREREG-cve.md](PREREG-cve.md)): the same rules, labels
+   and decision rule on CVE records from the CVE Program's list (snapshot of 2027-01-01) that are
+   not in GitHub's advisory database, originals published 2018-01-01 to 2026-06-30
+   (`retro/cve.py`). It says in advance how the two results will be read together.
+3. **Prospective**: the hash-sealed forecasts of
    [fix-forecast](https://github.com/munimtechnologies/fix-forecast), graded from 2027-06-30.
 
 ## Limits
 
 Pattern rules, not proofs. They miss logic-level gaps, such as an authorization check added
 to one route but not another route that changes the same data, and they will flag some
-correct fixes. FG100 looks only at the patched file and its directory. The work was carried
-out with AI agents, and no human security expert has reviewed the rules yet.
+correct fixes. FG100 looks only at the patched file and its directory. The rules were written
+with web and package-registry code in mind. The work was carried out with AI agents, and no
+human security expert has reviewed the rules yet.
